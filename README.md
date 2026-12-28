@@ -42,3 +42,16 @@ The original README reports about 93% accuracy. That historical result has not b
 This repository preserves historical coursework or project material. Third-party datasets, course material, and libraries retain their original terms. No new project-wide license is asserted.
 
 [Historical project notes](HISTORICAL_README.md) retain the earlier description and credits.
+
+## Reproducible baseline
+
+`train.py` adds a separate TF-IDF and linear hinge-loss baseline with a fixed stratified split. It avoids selecting hyperparameters on the test set.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+pip install pandas scikit-learn
+python train.py /path/to/news.csv
+```
+
+This baseline uses SGDClassifier rather than the historical passive-aggressive training loop. Its results must be reported separately from the old notebook.
